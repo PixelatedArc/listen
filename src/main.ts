@@ -52,6 +52,7 @@ function createWindow() {
     minHeight: 500,
     backgroundColor: '#15171c',
     title: 'Listen',
+    icon: path.join(appRoot, 'assets', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(appRoot, 'renderer', 'preload.cjs'),

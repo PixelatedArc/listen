@@ -1,7 +1,7 @@
 {
   "name": "listen",
   "productName": "Listen",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Paste text, hear it read aloud, get an offline AI summary.",
   "main": "build/main.js",
   "type": "module",
@@ -17,6 +17,7 @@
     "files": [
       "build/**",
       "renderer/**",
+      "assets/icon.png",
       "package.json"
     ],
     "asarUnpack": [
@@ -24,17 +25,27 @@
       "node_modules/@node-llama-cpp/**"
     ],
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "icon": "assets/icon.png"
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Listen",
+      "runAfterFinish": true
+    },
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
     }
   },
   "dependencies": {
     "@ai-sdk/groq": "^4.0.86",
     "ai": "^7.0.181",
-    "node-llama-cpp": "^3.22.3"
+    "node-llama-cpp": "^3.22.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
