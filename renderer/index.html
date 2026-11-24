@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Listen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Listen</h1>
+    <div class="top-right">
+      <button id="fontDown" class="ghost" title="Smaller text">A−</button>
+      <button id="fontUp" class="ghost" title="Bigger text">A+</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pane text-pane">
+      <div class="pane-head">
+        <span id="sourceLabel">Your text</span>
+        <span class="hint" id="countLabel"></span>
+        <button id="editBtn" class="ghost small" hidden>Edit text</button>
+        <button id="clearBtn" class="ghost small">Clear</button>
+      </div>
+      <textarea id="input" spellcheck="false" placeholder="Paste your text here, then press Play (or Space)."></textarea>
+      <div id="reader" class="reader" hidden></div>
+    </section>
+
+    <aside class="pane summary-pane">
+      <div class="pane-head">
+        <span>Summary</span>
+        <button id="readSummaryBtn" class="ghost small" disabled>Read summary aloud</button>
+      </div>
+
+      <div class="mode-wrap">
+        <div class="mode" role="group" aria-label="Summary mode">
+          <button id="modeOnline" data-mode="online">Online · Groq</button>
+          <button id="modeOffline" data-mode="offline">Offline · this PC</button>
+        </div>
+        <p id="modeHint" class="hint"></p>
+      </div>
+
+      <div id="keySetup" class="model-setup" hidden>
+        <p>Paste your Groq API key. It is encrypted and saved only on this PC.</p>
+        <div class="row">
+          <input id="keyInput" type="password" placeholder="gsk_…" autocomplete="off" spellcheck="false" />
+          <button id="keySave">Save</button>
+        </div>
+      </div>
+      <div id="keySaved" class="key-saved" hidden>
+        Groq key saved <button id="keyChange" class="ghost small">Change</button>
+      </div>
+
+      <div id="modelSetup" class="model-setup" hidden>
+        <p>The offline AI runs fully on this PC. It needs a one-time download of about 2&nbsp;GB, then works without internet.</p>
+        <div class="row">
+          <button id="downloadBtn">Download model</button>
+          <button id="chooseBtn" class="ghost">I already have the file…</button>
+        </div>
+        <div id="progressWrap" class="progress" hidden><div id="progressBar"></div></div>
+        <p id="progressText" class="hint"></p>
+      </div>
+
+      <button id="summarizeBtn" class="wide">Summarize</button>
+      <p id="summaryStatus" class="hint"></p>
+      <span id="engineLabel" class="engine"></span>
+      <div id="summary" class="summary"></div>
+    </aside>
+  </main>
+
+  <footer class="controls">
+    <button id="playBtn" class="play" title="Play / Pause (Space)">▶ Play</button>
+    <button id="stopBtn" class="ghost" title="Stop">■ Stop</button>
+
+    <div class="speed" role="group" aria-label="Playback speed">
+      <span class="label">Speed</span>
+      <div id="speeds"></div>
+    </div>
+
+    <label class="voice">
+      <span class="label">Voice</span>
+      <select id="voiceSelect"></select>
+    </label>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

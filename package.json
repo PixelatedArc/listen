@@ -1,0 +1,45 @@
+{
+  "name": "listen",
+  "productName": "Listen",
+  "version": "1.0.0",
+  "description": "Paste text, hear it read aloud, get an offline AI summary.",
+  "main": "build/main.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "build": {
+    "appId": "local.listen.app",
+    "productName": "Listen",
+    "files": [
+      "build/**",
+      "renderer/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/node-llama-cpp/**",
+      "node_modules/@node-llama-cpp/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "@ai-sdk/groq": "^4.0.86",
+    "ai": "^7.0.181",
+    "node-llama-cpp": "^3.22.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2"
+  }
+}
