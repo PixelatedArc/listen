@@ -9,6 +9,20 @@ A Windows desktop app to rest your eyes: paste text, and it reads it aloud and s
   - **Offline · this PC**: a small AI model (Llama 3.2 3B) running on your own computer. Private, no internet needed, slower (about 1 minute on a 2-core laptop).
   - In Online mode, if there's no internet or Groq fails, it automatically uses the offline model (if downloaded).
 
+Created by ZFR Studio.
+
+## Install (Windows 10 / 11)
+1. Download **Listen Setup 1.1.0.exe** and run it.
+2. Windows may show "Windows protected your PC", because the app isn't code-signed. Click **More info** → **Run anyway**.
+3. Choose an install folder. Listen opens when setup finishes, and a desktop shortcut is added.
+
+**First use**
+- **Online summaries:** get a free Groq API key at [console.groq.com/keys](https://console.groq.com/keys) and paste it into the app. Each person uses their own key.
+- **Offline summaries:** switch to **Offline · this PC** and click **Download model** (a one-time 1.9 GB download, then no internet needed).
+- Reading aloud works straight away with no key and no download.
+
+To uninstall: Windows Settings → Apps → Installed apps → Listen → Uninstall.
+
 ## Shortcuts
 | Key | Action |
 | --- | --- |
@@ -33,7 +47,9 @@ cd listen
 npm install
 npm run dist
 ```
-The installer is created at `listen/dist/Listen Setup 1.0.0.exe`. Copy that one file to any Windows PC and run it.
+The installer is created at `listen/dist/Listen Setup <version>.exe`. Copy that one file to any Windows PC and run it.
+
+The installer leaves out node-llama-cpp's CUDA libraries (~570 MB). On PCs with a graphics card the offline model uses Vulkan instead, which works on NVIDIA, AMD and Intel Arc cards.
 
 ## Where things are stored
 Everything personal stays on the PC and is never committed to git:

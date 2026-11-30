@@ -1,8 +1,9 @@
 {
   "name": "listen",
   "productName": "Listen",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Paste text, hear it read aloud, get an offline AI summary.",
+  "author": "ZFR Studio",
   "main": "build/main.js",
   "type": "module",
   "private": true,
@@ -14,11 +15,13 @@
   "build": {
     "appId": "local.listen.app",
     "productName": "Listen",
+    "copyright": "© 2026 ZFR Studio",
     "files": [
       "build/**",
       "renderer/**",
       "assets/icon.png",
-      "package.json"
+      "package.json",
+      "!node_modules/@node-llama-cpp/win-x64-cuda*/**"
     ],
     "asarUnpack": [
       "node_modules/node-llama-cpp/**",
